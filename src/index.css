@@ -192,3 +192,5 @@ textarea { resize: vertical; }
   .toolbar { margin-top: 1rem; }
   dialog { padding: 1rem; }
 }
+
+.pill { display: block; width: fit-content; margin-top: .35rem; padding: .15rem .65rem; border-radius: 999px; background: #78e8c3; color: #103c40; font-size: .8rem; font-weight: 650; }

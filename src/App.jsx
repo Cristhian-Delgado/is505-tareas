@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import Form, { Failure } from "./components/Form.jsx";
 import Filters from "./components/FilterButton.jsx";
 import Todo from "./components/Todo.jsx";
-import { columns, pointsOf, moveTask, sample, withoutSprint, updateItem, workload } from "./board.js";
+import { columns, pointsOf, moveTask, progressLabel, sample, withoutSprint, updateItem, workload } from "./board.js";
 import { loadWorkspace, saveWorkspace } from "./store.js";
 
 function Summary({ sprint, tasks, backlog, edit }) {
@@ -22,7 +22,7 @@ function Summary({ sprint, tasks, backlog, edit }) {
       </div>
       <div className="metric">
         <span className="ring" role="img" aria-label={percentage + "% de puntos completados"} style={{ "--pct": percentage + "%" }}><b>{percentage}%</b></span>
-        <div><strong>{finished} / {total}</strong>Puntos completados</div>
+        <div><strong>{finished} / {total}</strong>Puntos completados{sprint && <span className="pill">{progressLabel(percentage)}</span>}</div>
       </div>
       <div className="stats">
         <div><strong>{done.length} / {tasks.length}</strong>Terminadas</div>

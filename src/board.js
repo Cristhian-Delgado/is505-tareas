@@ -70,3 +70,10 @@ export function sprintProgress(tasks, sprintId) {
   const finished = pointsOf(items.filter((task) => task.status === "done"));
   return { total, finished, percentage: total ? Math.round(finished * 100 / total) : 0 };
 }
+
+export function progressLabel(percentage) {
+  if (percentage >= 100) return "Sprint completado";
+  if (percentage >= 50) return "Buen ritmo";
+  if (percentage > 0) return "En marcha";
+  return "Sin avance";
+}
