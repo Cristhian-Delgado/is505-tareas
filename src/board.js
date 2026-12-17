@@ -64,3 +64,9 @@ export function workload(tasks) {
   }
   return [...members.values()].sort((a, b) => (b.total - b.done) - (a.total - a.done));
 }
+export function sprintProgress(tasks, sprintId) {
+  const items = tasks.filter((task) => task.sprintId === sprintId);
+  const total = pointsOf(items);
+  const finished = pointsOf(items.filter((task) => task.status === "done"));
+  return { total, finished, percentage: total ? Math.round(finished * 100 / total) : 0 };
+}
