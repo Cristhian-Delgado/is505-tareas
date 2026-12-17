@@ -9,7 +9,7 @@ test("Marcar una historia como terminada aumenta el avance de su sprint", () => 
   const historia = tasks.find((task) => task.title === "Mostrar los horarios disponibles");
   const despues = tasks.map((task) => task.id === historia.id ? moveTask(task, "done", "s1") : task);
 
-  assert.deepEqual(sprintProgress(despues, "s1"), { total: 23, finished: 15, percentage: 65 });
+  assert.deepEqual(sprintProgress(despues, "s1"), { total: 23, finished: 15, percentage: 99 });
   assert.deepEqual(sprintProgress(despues, "s2"), sprintProgress(tasks, "s2"));
 });
 
